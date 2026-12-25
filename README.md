@@ -159,7 +159,7 @@ To share it with your team, commit this as `.mcp.json`. Each person sets `TEAM_N
 - **The SDK can send a write twice.** When the connection drops it tries again, so an insert can say `DUPLICATE_VALUE` about the row it just made. `write_token` shows whose row it is.
 - **A note can be 8,000 characters.** A Text column [holds 10,000](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/), and `search_text` has to fit the title and tags too.
 - **`created` is in your project's time zone.** It looks like `2026-12-25 08:40:07:706`, which JavaScript's `new Date()` can't read.
-- **A request has 30 seconds.** That's [AppSail's limit](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/), and one reason there are no long-lived streams here.
+- **A request has 30 seconds by default.** That's [AppSail's limit](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/), and one reason there are no long-lived streams here.
 - **AppSail doesn't install packages for you.** The `predeploy` script runs `npm ci` in `appsail/` first.
 
 ## When not to use this
@@ -168,6 +168,10 @@ To share it with your team, commit this as `.mcp.json`. Each person sets `TEAM_N
 - You need search by meaning, spelling correction or ranking. This only matches words.
 - The notes hold secrets or personal data.
 - The server only has to work on your own machine. A local stdio MCP server is simpler.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

@@ -23,7 +23,7 @@ A stateless remote MCP server on Catalyst AppSail, with notes in a Data Store ta
 - `await zcAuth.init(req, { scope: 'admin' })` reads headers that Catalyst adds to each request, so run it per request. Always give the scope.
 - Write `new Datastore(app)`. Always pass the app to the service class, so calls run with the scope you chose.
 - `datastore.executeZCQLQuery(sql)` returns rows wrapped by table name: `[{ KnowledgeNotes: {...} }]`. Numbers in them are strings.
-- A SELECT returns at most 300 rows, with no error when there are more.
+- A SELECT returns at most 300 rows by default, with no error when there are more.
 - The SDK rejects with a plain object `{ statusCode, code, message }` for API errors, not an `Error`.
 - The SDK resends writes after a dropped connection. A `DUPLICATE_VALUE` can be about your own row, so compare `write_token`.
 - ZCQL has no bound parameters. Values go in single quotes. The `LIKE` wildcard is `*`. `%` finds nothing and gives no error.
@@ -40,3 +40,7 @@ A stateless remote MCP server on Catalyst AppSail, with notes in a Data Store ta
 - `describeError`. Logging a whole SDK error can log request headers with tokens.
 - One MCP server and transport per request. AppSail can run several instances.
 - Never commit `appsail/app-config.json`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
