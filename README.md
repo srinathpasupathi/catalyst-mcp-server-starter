@@ -1,4 +1,4 @@
-# Remote MCP server starter
+# Remote MCP server starter on Catalyst by Zoho
 
 A remote MCP server that gives coding agents a shared team knowledge base, running on [Catalyst by Zoho](https://catalyst.zoho.com/).
 Agents such as Claude Code and Cursor can search your team's notes, read them and add new ones.
@@ -168,6 +168,15 @@ To share it with your team, commit this as `.mcp.json`. Each person sets `TEAM_N
 - You need search by meaning, spelling correction or ranking. This only matches words.
 - The notes hold secrets or personal data.
 - The server only has to work on your own machine. A local stdio MCP server is simpler.
+
+## Related examples
+
+- [catalyst-agent-memory](https://github.com/srinathpasupathi/catalyst-agent-memory): give coding agents a memory that lasts between sessions
+- [catalyst-ai-support-triage](https://github.com/srinathpasupathi/catalyst-ai-support-triage): sort support messages with Claude and fall back to a person
+- [catalyst-docs-qa](https://github.com/srinathpasupathi/catalyst-docs-qa): answer questions from your own documents, with checked citations
+- [catalyst-document-archive](https://github.com/srinathpasupathi/catalyst-document-archive): scan documents and find them by the words in them
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
