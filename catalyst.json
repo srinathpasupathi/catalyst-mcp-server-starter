@@ -1,0 +1,8 @@
+{
+  "appsail": [
+    {
+      "name": "mcp-server",
+      "source": "appsail"
+    }
+  ]
+}

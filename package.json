@@ -1,0 +1,11 @@
+{
+  "name": "catalyst-mcp-server-starter",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "install:app": "npm ci --prefix appsail",
+    "test": "node --test test/*.test.js"
+  }
+}

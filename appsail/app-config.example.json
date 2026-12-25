@@ -1,0 +1,12 @@
+{
+  "command": "node index.js",
+  "build_path": "./",
+  "stack": "node24",
+  "memory": 512,
+  "env_variables": {
+    "MCP_TOKEN": "replace-me"
+  },
+  "scripts": {
+    "predeploy": "npm ci --omit=dev"
+  }
+}
