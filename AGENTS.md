@@ -27,7 +27,7 @@ A stateless remote MCP server on Catalyst AppSail, with notes in a Data Store ta
 - The SDK rejects with a plain object `{ statusCode, code, message }` for API errors, not an `Error`.
 - The SDK resends writes after a dropped connection. A `DUPLICATE_VALUE` can be about your own row, so compare `write_token`.
 - ZCQL has no bound parameters. Values go in single quotes. The `LIKE` wildcard is `*`. `%` finds nothing and gives no error.
-- Two adds of the same note are kept apart by the unique `note_key`. Don't swap that for a check followed by an `UPDATE`: overlapping updates can all succeed.
+- Two adds of the same note are kept apart by the unique `note_key`. Don't swap that for a check followed by an `UPDATE`: a conditional UPDATE is not a lock.
 - AppSail passes the `Authorization` header to the app and adds the headers `zcAuth.init` needs. Measured on 25 December 2026 in the Development environment.
 - The AppSail stack name for Node 24 is `node24`.
 - Listen on `X_ZOHO_CATALYST_LISTEN_PORT`.
