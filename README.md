@@ -56,7 +56,7 @@ To do it yourself you need Node.js 22 or later (I use 24), a Catalyst project, a
 
 2. In the table's **Scopes and Permissions**, take away all App User permissions. The server uses admin scope and doesn't need them.
 
-3. Link the folder to your project. Keep the existing `catalyst.json` if it asks.
+3. Link the folder to your project. Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```bash
    catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
@@ -157,7 +157,7 @@ To share it with your team, commit this as `.mcp.json`. Each person sets `TEAM_N
 - **Search ignores accents.** In the live test a search for `unicode` also found `ünïcode`.
 - **`note_key` has to be unique.** That's what stops two identical notes being saved at the same moment. Without it, only copies sent one after the other are caught.
 - **The SDK can send a write twice.** When the connection drops it tries again, so an insert can say `DUPLICATE_VALUE` about the row it just made. `write_token` shows whose row it is.
-- **A note can be 8,000 characters.** A Text column [holds 10,000](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/), and `search_text` has to fit the title and tags too.
+- **A note can be 8,000 characters.** By default, a Text column [holds 10,000](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/), and `search_text` has to fit the title and tags too.
 - **`created` is in your project's time zone.** It looks like `2026-12-25 08:40:07:706`, which JavaScript's `new Date()` can't read.
 - **A request has 30 seconds by default.** That's [AppSail's limit](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/), and one reason there are no long-lived streams here.
 - **AppSail doesn't install packages for you.** The `predeploy` script runs `npm ci` in `appsail/` first.
